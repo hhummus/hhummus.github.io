@@ -5,7 +5,9 @@ function RootLayout() {
   return (
     <>
       <ScrollToTopOnRoute />
-      <Outlet />
+      <main id="main-content">
+        <Outlet />
+      </main>
     </>
   );
 }
