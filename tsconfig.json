@@ -3,12 +3,11 @@
     "jsx": "react-jsx",
     "outDir": "./dist/",
     "target": "ES6",
-    "module":"node16",
+    "module":"esnext",
     "lib": ["es6", "dom"],
     "rootDir": "./src",
     "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "moduleResolution":"node16"
+    "moduleResolution": "bundler"
   }
 
 }
