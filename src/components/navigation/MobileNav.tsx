@@ -9,8 +9,16 @@ const MobileNav = () => {
     // determine if nav is open / close
     const [isOpen, setIsOpen] = useState(false)
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
+    const openMenu = () => {
+      setIsOpen(true);
+    };
+
+    const closeMenu = () => {
+      setIsOpen(false);
+    };
+
+    const handleMenuToggle = (nextState: boolean) => {
+      nextState ? openMenu() : closeMenu();
     };
 
     // setting types to be expected 
@@ -26,7 +34,11 @@ const MobileNav = () => {
                 <Link to="/" className="brandIcon">Hasla-Løkkeberg Agentur</Link>
             </div>
             <div className="col-4 burgerMenu"> 
-                <button onClick={toggleMenu} className=""><Hamburger/></button>
+                <Hamburger
+                  toggled={isOpen}
+                  toggle={handleMenuToggle}
+                  label={isOpen ? "Lukk meny" : "Åpne meny"}
+                />
             </div>
             {isOpen && 
             <div className= {`row dropDownNav ${isOpen ? 'open' : ''}`} >
@@ -35,7 +47,7 @@ const MobileNav = () => {
                         {navRoutes.map((link:ItemObjects) => {
                         const links = "/" + link.link;
                             return (
-                                <Link to={links} key={link.id}>
+                                <Link to={links} key={link.id} onClick={closeMenu}>
                                     {link.title}
                                 </Link>
                             );

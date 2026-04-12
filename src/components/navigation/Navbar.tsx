@@ -62,7 +62,11 @@ function Navbar() {
   },[])
  
   return (
-    <div className={navbar? "navbar active" : "navbar"}>
+    <div
+      className={navbar ? "siteNavbar siteNavbarActive" : "siteNavbar"}
+      role="navigation"
+      aria-label="Hovednavigasjon"
+    >
       {windowSizeNav ? <DesktopNav/> : <MobileNav/>}
     </div>
   );

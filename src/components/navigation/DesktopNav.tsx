@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { homepageNavigation } from "../../data/navigationArray";
 import { Link } from "react-router-dom";
 
@@ -15,9 +15,28 @@ interface ItemObjects {
 // desktop nav menu 
 const DesktopNav = () => {
     const [isMoreOpen, setIsMoreOpen] = useState(false);
+    const moreMenuId = "desktop-secondary-menu";
+
     const toggleMoreMenu = () => {
         setIsMoreOpen((prev) => !prev);
     };
+
+    const closeMoreMenu = () => {
+      setIsMoreOpen(false);
+    };
+
+    useEffect(() => {
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          closeMoreMenu();
+        }
+      };
+
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    }, []);
 
     return (
         <>
@@ -41,7 +60,8 @@ const DesktopNav = () => {
                 className="navMoreButton"
                 onClick={toggleMoreMenu}
                 aria-expanded={isMoreOpen}
-                aria-haspopup="true"
+                aria-haspopup="menu"
+                aria-controls={moreMenuId}
               >
                 Mer
               </button>
@@ -51,11 +71,11 @@ const DesktopNav = () => {
       </div>
         {isMoreOpen && secondaryLinks.length > 0 && (
           <div className="row">
-            <div className="col-12 globalNav desktopNavSecondary">
+            <div className="col-12 globalNav desktopNavSecondary" id={moreMenuId}>
               {secondaryLinks.map((link: ItemObjects) => {
                 const links = "/" + link.link;
                 return (
-                  <Link to={links} key={link.id}>
+                  <Link to={links} key={link.id} onClick={closeMoreMenu}>
                     {link.title}
                   </Link>
                 );
