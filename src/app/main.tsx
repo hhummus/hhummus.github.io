@@ -3,7 +3,7 @@ import reportWebVitals from "./reportWebVitals";
 import * as React from "react";
 import {createBrowserRouter, createRoutesFromElements, Route, RouterProvider}  from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../../index.css";
+import "../index.css";
 import * as ReactDOM from "react-dom/client";
 import RootLayout from "./RootLayout";
 import AboutPage from "../pages/about/AboutPage";
