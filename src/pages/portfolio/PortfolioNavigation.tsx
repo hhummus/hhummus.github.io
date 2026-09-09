@@ -12,7 +12,7 @@ function PortfolioNavigation() {
   }
 
   return (
-    <div className="portfolio-container container">
+    <div className="portfolio-container-landing container">
       <div className="row">
         {imagesForPortfolio.map((work: itemObjects) => {
           return (

@@ -1,5 +1,5 @@
 .magazine-container {
-    margin-top: 4rem;
+    margin-top: 7rem;
 }
 
 /* Magazine Intro */
@@ -20,8 +20,8 @@
     max-width: 350px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    margin: 0 auto;
-    display: block;
+    margin: 0;  /* Changed from 0 auto */
+    padding: 0 0 1rem 0;
 }
 
 /* ===== MAGAZINE GRID ===== */
@@ -29,8 +29,7 @@
     max-width: 1200px;
     margin: 6rem auto 4rem;
     padding: 0 1rem;
-    gap: 40px;  /* Increased from 30px */
-    justify-content: center;  /* Center align items */
+   
 }
 
 .magazine-card {
@@ -129,14 +128,12 @@
 
 
 /* ===== MAGAZINE DETAIL PAGE ===== */
-.magazine-detail-container {
-    padding: 4rem 0;
+.magazine-detail-container{
+    padding-top: 6rem;
 }
-
 .magazine-detail {
     margin-bottom: 6rem;
-    align-items: flex-start;
-    gap: 3rem;
+    display: flex;
 }
 
 .magazine-detail-image {
@@ -150,13 +147,17 @@
     height: auto;
     object-fit: cover;
 }
-
+.magazine-detail-content {
+    display: flex;
+    flex-direction: column;
+}
 .magazine-detail-content h1 {
     font-size: 28px;
     font-weight: 400;
     text-transform: uppercase;
     margin-bottom: 0.5rem;
 }
+
 
 .magazine-subtitle {
     font-size: 16px;
@@ -190,8 +191,7 @@
 }
 
 .magazine-action {
-    display: flex;
-    gap: 1rem;
+  margin-top: auto;
 }
 
 .magazine-action button,
@@ -261,37 +261,17 @@
     margin: 0;
 }
 
-/* ===== RESPONSIVE ===== */
-@media only screen and (min-width: 576px) {
-    .magazine-card-image {
-        height: 280px;
-    }
-}
-
-@media only screen and (min-width: 768px) {
-    .magazine-detail {
-        align-items: center;
-    }
-    
+/* On small screen add gap between image and text-content */
+@media only screen and (min-width: 992px) {
     .magazine-detail-image {
         min-height: 400px;
     }
 }
 
-@media only screen and (min-width: 992px) {
-    .magazine-card-image {
-        height: 250px;
-    }
+@media only screen and (max-width: 767px) {
+.magazine-detail-content h1{
+    padding-top: 1rem;
+}
 }
 
-@media only screen and (min-width: 1200px) {
-    .magazine-grid {
-        width: 85vw;
-    }
-}
 
-@media only screen and (min-width: 1500px) {
-    .magazine-grid {
-        width: 65vw;
-    }
-}

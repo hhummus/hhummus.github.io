@@ -1,11 +1,6 @@
-.portfolioHeaderImage {
-    background-image: url("../img/banner/tidligere-arbeid-intro-image-optimized.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-.portfolio-container .row{
-    margin-top: 4rem;
+
+.portfolio-container-landing {
+    margin-top: 7rem;
 }
 .portfolio-cta-container {
   margin: 0.5rem 0;

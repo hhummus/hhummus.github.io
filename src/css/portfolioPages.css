@@ -1,3 +1,6 @@
+.portfolio-container {
+    padding-top:5rem;
+}
 #portfolioPhotosWrap {
     flex-wrap: wrap;
     padding-left: 0.5rem;
@@ -13,7 +16,7 @@
 }
 .portfolioIndividualContainer {
     margin: 0 auto;
-    padding: 4rem 1rem;
+    padding: 7rem 1rem;
 }
 .aboutIntroText h2 {
     font-size: 20px;

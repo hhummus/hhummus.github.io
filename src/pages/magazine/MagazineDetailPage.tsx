@@ -18,8 +18,8 @@ function MagazineDetail() {
   const otherMagazines = arrayMagazines.filter((m: typeof arrayMagazines[number]) => m.id !== magazine.id);
 
   return (
-    <div className="magazine-detail-container">
-      <div className="container">
+    <>
+      <div className="container magazine-detail-container">
         <div className="row magazine-detail">
           {/* Left side - Main image */}
           <div className="col-md-6 magazine-detail-image">
@@ -75,7 +75,7 @@ function MagazineDetail() {
           </div>
         </div>
       </div>
-    </div>
+  </>
   );
 }
 

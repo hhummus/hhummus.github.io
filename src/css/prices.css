@@ -1,31 +1,11 @@
-/* applies for all top-headers on prices pages*/
-.pricesHeader {
-    height: 250px;
-}
-.pricesHeaderTitle {
-    position: relative;
-    top: 200.6px;
-    padding: 0 1.5rem 0 1.5rem;
-}
-.pricesHeaderTitle h1 {
-    margin-bottom: 0;
-    color: white;
-    font-size: 20px;
-    padding: 1rem;
-}
 
-/*for prices overwiev page*/
-.pricesHeaderImage {
-    background-image: url("../img/banner/priser-intro-image-optimized.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-
-}
 
 /*product container*/
 .products {
     padding: 3rem 2.3rem;
+}
+.product-container{
+    margin-top: 6rem;
 }
 .product-container .row {
     align-items: center;
