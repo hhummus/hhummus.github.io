@@ -24,6 +24,8 @@ import Sovesveis from "../pages/portfolio/sovesveis/Sovesveis";
 import AirBnb from "../pages/airbnb/AirBnb";
 import Wedding from "../pages/wedding/Wedding";
 import ErrorPage from "../components/global/ErrorPage";
+import MagazineLayout from "../pages/magazine/sections/MagazineLayout";
+import MagazineDetail from "../pages/magazine/MagazineDetailPage";
 
 
 const router = createBrowserRouter( 
@@ -47,7 +49,10 @@ const router = createBrowserRouter(
       <Route path="bergill" element={ <Bergill />}></Route>
       <Route path="sovesveis" element={ <Sovesveis />}></Route>
     </Route>
-    <Route path="/tidsskrift-kontakt" element={<Magazine />}></Route>
+    <Route path="/tidsskrift-kontakt" element={<MagazineLayout />}>
+      <Route index element={<Magazine />} />
+      <Route path=":slug" element={<MagazineDetail />} />
+    </Route>
     <Route path="/boligfotografering" element={<AirBnb />}></Route>
     <Route path="*" element={<ErrorPage />} />
   </Route>

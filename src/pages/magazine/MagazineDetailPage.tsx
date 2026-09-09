@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { arrayMagazines } from "../../../data/arrayMagazines";
+import { arrayMagazines } from "../../data/arrayMagazines";
 import "../../css/magazine.css";
 
 function MagazineDetail() {

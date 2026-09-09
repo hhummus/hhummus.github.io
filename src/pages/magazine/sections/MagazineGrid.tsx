@@ -12,10 +12,14 @@ function MagazineGrid() {
             <img src={magazine.image} alt={magazine.title} className="img-fluid" />
           </div>
           <div className="magazine-card-content">
-            <h3>{magazine.title}</h3>
+            <div className="magazine-card-title-price">
+               <h3>{magazine.title}</h3>
             <p className="magazine-price">
               {magazine.price} NOK
             </p>
+            </div>
+
+           
             <div className="magazine-card-button">
               {magazine.comingSoon && !magazine.soldOut ? (
                 <span className="coming-soon">Kommer snart</span>
