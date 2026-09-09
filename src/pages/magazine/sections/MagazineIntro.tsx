@@ -23,7 +23,7 @@ function MagazineIntro() {
         </p>
         <p className="contact-price">Pris 199,-</p>
         <small className="contact-shipping">
-          Det blir lagt på 82,- for frakt med Helthjem ved bestilling.
+          Det blir lagt på 89,- for frakt med Helthjem ved bestilling.
         </small>
       </div>
     </TwoColumnSection>
