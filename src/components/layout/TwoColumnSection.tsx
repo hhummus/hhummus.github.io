@@ -5,7 +5,7 @@ type ArticleSectionProps = {
   imageSrc: string;
   imageAlt: string;
   imageColClassName: string;
-  imageClassName: string;
+  imageClassName?: string; // Add ? to make optional
   textColClassName: string;
   children: ReactNode;
 };

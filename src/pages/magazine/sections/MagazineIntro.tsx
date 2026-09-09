@@ -4,11 +4,10 @@ import allMagazinesImg from "../../../img/magazine/kontakt-alle-optimized.jpg";
 function MagazineIntro() {
   return (
     <TwoColumnSection
-      wrapperClassName="magazine-intro-container container"
+      wrapperClassName="container"
       imageSrc={allMagazinesImg}
       imageAlt="three KONTAKT magazines depicted"
       imageColClassName="col-lg-4 col-xl-6 magazine-image-container"
-      imageClassName=""
       textColClassName="col-lg-8 col-xl-6 magazine-pitch-container"
     >
       <div>
