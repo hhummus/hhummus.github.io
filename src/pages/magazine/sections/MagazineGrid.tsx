@@ -3,48 +3,35 @@ import { arrayMagazines } from "../../../data/arrayMagazines";
 
 function MagazineGrid() {
   const displayMagazines = arrayMagazines.map((magazine) => {
+    const slug = magazine.title.toLowerCase().replace(/\s+/g, "-");
+    
     return (
-      <div className="col-md-6 eachMagazine" key={magazine.id}>
-        <div className="magazine-title-container row">
-          <div className="col-12">
-            <h2 className="magazine-h2">{magazine.title}</h2>
-            <small className="magazine-sm">{magazine.subTitle}</small>
+      <div className="col-lg-3 col-md-4 col-sm-6 col-12" key={magazine.id}>
+        <Link to={`/tidsskrift-kontakt/${slug}`} className="magazine-card">
+          <div className="magazine-card-image">
+            <img src={magazine.image} alt={magazine.title} className="img-fluid" />
           </div>
-        </div>
-        <div className="row">
-          <div className="magazine-image col-sm-6 col-md-12 col-lg-6">
-            <img src={magazine.image} alt="kontakt 01" className="img-fluid" />
-          </div>
-          <div className="magazine-p col-sm-6 col-md-12 col-lg-6">
-            <div className="row">
-              <div className="col-12">
-                <p className="magazine-about-p">{magazine.pitch}</p>
-              </div>
+          <div className="magazine-card-content">
+            <h3>{magazine.title}</h3>
+            <p className="magazine-price">
+              {magazine.price} NOK
+            </p>
+            <div className="magazine-card-button">
+              {magazine.comingSoon && !magazine.soldOut ? (
+                <span className="coming-soon">Kommer snart</span>
+              ) : magazine.soldOut ? (
+                <span className="sold-out">Utsolgt</span>
+              ) : (
+                <span className="order-btn">Bestill</span>
+              )}
             </div>
           </div>
-          <div className="row">
-            {magazine.comingSoon && !magazine.soldOut ? (
-              <div className="col-sm-6 col-md-12 col-lg-6 magazine-comingSoon">
-                <p>Kommer snart</p>
-              </div>
-            ) : magazine.soldOut ? (
-              <div className="col-lg-6 magazine-soldout">
-                <small>Utsolgt</small>
-              </div>
-            ) : (
-              <div className="col-lg-6 magazine-order">
-                <Link to={`/kontakt-oss?subject=KONTAKT&issue=${magazine.issue}`}>
-                  Bestill
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
+        </Link>
       </div>
     );
   });
 
-  return <div className="row magazine-books-container">{displayMagazines}</div>;
+  return <div className="row magazine-grid">{displayMagazines}</div>;
 }
 
 export default MagazineGrid;
