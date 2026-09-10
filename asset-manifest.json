@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.fc1f3f0e.css",
-    "main.js": "/static/js/main.4f73a8bc.js",
+    "main.css": "/static/css/main.64f3bc2b.css",
+    "main.js": "/static/js/main.41d436d6.js",
     "static/js/787.ddf1fbd0.chunk.js": "/static/js/787.ddf1fbd0.chunk.js",
     "static/media/airbnb-26.jpg": "/static/media/airbnb-26.ebafdedd5d199fcf0e97.jpg",
     "static/media/airbnb-2.jpg": "/static/media/airbnb-2.b040c5fdbeaad4729e18.jpg",
@@ -11,7 +11,6 @@
     "static/media/airbnb-21.jpg": "/static/media/airbnb-21.b9aab46bc772ca659c73.jpg",
     "static/media/airbnb-19.jpg": "/static/media/airbnb-19.3da4deaa00d934d98c98.jpg",
     "static/media/wk-3-optimized.jpg": "/static/media/wk-3-optimized.ab116958799be2b4d5f3.jpg",
-    "static/media/priser-intro-image-optimized.jpg": "/static/media/priser-intro-image-optimized.724b3dd564e2d50bd84f.jpg",
     "static/media/airbnb-5.jpg": "/static/media/airbnb-5.7fe39bd4076c07793bbb.jpg",
     "static/media/sovesveis-6-optimized.jpg": "/static/media/sovesveis-6-optimized.490532ee56c033f6a337.jpg",
     "static/media/kontakt01-optimized.jpg": "/static/media/kontakt01-optimized.b3d2f6e38b2609e8d6cc.jpg",
@@ -65,7 +64,6 @@
     "static/media/nm-7-optimized.jpg": "/static/media/nm-7-optimized.d381dcf5c14f0a1137a9.jpg",
     "static/media/landing-intro-image-optimized.jpg": "/static/media/landing-intro-image-optimized.3a86600bb683054a85f2.jpg",
     "static/media/contact-us-optimized.jpg": "/static/media/contact-us-optimized.c7f94a4dad9b89f0071f.jpg",
-    "static/media/contant-intro-image-optimized.jpg": "/static/media/contant-intro-image-optimized.c7f94a4dad9b89f0071f.jpg",
     "static/media/cliff-cabin-8-optimized.jpg": "/static/media/cliff-cabin-8-optimized.facf4a74b8a6c241243e.jpg",
     "static/media/vinbaren-5-optimized.jpg": "/static/media/vinbaren-5-optimized.60855c9de082b0527f1e.jpg",
     "static/media/cliff-cabin-6-optimized.jpg": "/static/media/cliff-cabin-6-optimized.7404e51b86a83bae35ab.jpg",
@@ -142,15 +140,14 @@
     "static/media/nm-3-optimized.jpg": "/static/media/nm-3-optimized.b9cbf6f24b37b83ac984.jpg",
     "static/media/kok-6-optimized.jpg": "/static/media/kok-6-optimized.d186f031aa82e998f5af.jpg",
     "static/media/nm-10-optimized.jpg": "/static/media/nm-10-optimized.ca806af6c0be6a927d3a.jpg",
-    "static/media/tidligere-arbeid-intro-image-optimized.jpg": "/static/media/tidligere-arbeid-intro-image-optimized.e92b9af5cdead47589e6.jpg",
     "static/media/bergill-optimized.jpg": "/static/media/bergill-optimized.6e7e8e8e03d53da7281d.jpg",
     "index.html": "/index.html",
-    "main.fc1f3f0e.css.map": "/static/css/main.fc1f3f0e.css.map",
-    "main.4f73a8bc.js.map": "/static/js/main.4f73a8bc.js.map",
+    "main.64f3bc2b.css.map": "/static/css/main.64f3bc2b.css.map",
+    "main.41d436d6.js.map": "/static/js/main.41d436d6.js.map",
     "787.ddf1fbd0.chunk.js.map": "/static/js/787.ddf1fbd0.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.fc1f3f0e.css",
-    "static/js/main.4f73a8bc.js"
+    "static/css/main.64f3bc2b.css",
+    "static/js/main.41d436d6.js"
   ]
 }
