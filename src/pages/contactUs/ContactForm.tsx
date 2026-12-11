@@ -1,39 +1,38 @@
+
 import emailjs from "@emailjs/browser";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
 
-const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+const SUBJECTS = [
+  { value: "firma", label: "Firma" },
+  { value: "privatpersoner", label: "Privat" },
+  { value: "wedding", label: "Bryllupsfotografering" },
+  { value: "Boligfotografering", label: "Boligfotografering" },
+  { value: "KONTAKT", label: "Bestilling av tidsskriftet KONTAKT" },
+  { value: "other", label: "Annet" },
+];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const isValidSubject = (value: string) =>
+  SUBJECTS.some((subject) => subject.value === value);
 
 type ContactFormData = {
   name: string;
   subject: string;
   message: string;
   email: string;
+  website: string;
 };
 
 function ContactForm() {
-  // Disable button while email is being sent
-  // so the user does not accidentally send several emails
-  const [isDisabled, setIsDisabled] = useState(false);
-
-  // Button text
-  const [isSent, setIsSent] = useState("Send epost");
-
-  // Letting user know if email is sent
-  const [isSuccess, setIsSuccess] = useState("");
-
-  // Gather all input values from form
-  const form = useForm<ContactFormData>({
-    defaultValues: {
-      name: "",
-      subject: "",
-      message: "",
-      email: "",
-    },
-  });
+  const [feedback, setFeedback] = useState("");
+  const [searchParams] = useSearchParams();
 
   const {
     register,
@@ -41,95 +40,91 @@ function ContactForm() {
     reset,
     setValue,
     getValues,
-    formState: { errors },
-  } = form;
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormData>({
+    defaultValues: {
+      name: "",
+      subject: "",
+      message: "",
+      email: "",
+      website: "",
+    },
+  });
 
-  const [searchParams] = useSearchParams();
-
-  const subjectParam = searchParams.get("subject");
-  const issueParam = searchParams.get("issue");
-
-  const showMagazineHint = subjectParam === "KONTAKT" && !!issueParam;
+  const subject = searchParams.get("subject");
+  const issue = searchParams.get("issue");
+  const isMagazine = watch("subject") === "KONTAKT";
 
   useEffect(() => {
-    if (subjectParam) {
-      setValue("subject", subjectParam);
+    if (subject && isValidSubject(subject)) {
+      setValue("subject", subject);
     }
 
-    if (issueParam && !getValues("message")) {
-      const formattedIssue =
-      issueParam.length < 2 ? `0${issueParam}` : issueParam;
-
+    if (
+      subject === "KONTAKT" &&
+      issue &&
+      /^\d{1,4}$/.test(issue) &&
+      Number(issue) > 0 &&
+      !getValues("message")
+    ) {
       setValue(
         "message",
-        `Ønsker å kjøpe KONTAKT ${formattedIssue}`
+        `Ønsker å kjøpe KONTAKT ${issue.padStart(2, "0")}`
       );
     }
-  }, [subjectParam, issueParam, setValue, getValues]);
+  }, [subject, issue, setValue, getValues]);
 
-  // Send form data to EmailJS
-  function sendEmail(formData: ContactFormData) {
-    console.log("EmailJS config:", {
-  serviceId: EMAILJS_SERVICE_ID,
-  templateId: EMAILJS_TEMPLATE_ID,
-  publicKeyExists: !!EMAILJS_PUBLIC_KEY,
-});
-    if (
-      !EMAILJS_SERVICE_ID ||
-      !EMAILJS_TEMPLATE_ID ||
-      !EMAILJS_PUBLIC_KEY
-    ) {
-      setIsSuccess(
-        "Kontaktskjema er midlertidig utilgjengelig. Vennligst kontakt oss senere."
-      );
+  async function sendEmail(data: ContactFormData) {
+    setFeedback("");
+
+    if (data.website) {
+      setFeedback("Meldingen kunne ikke sendes.");
       return;
     }
 
-    // Disable button until request is done
-    setIsDisabled(true);
-    setIsSent("Sender epost...");
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      setFeedback("Kontaktskjemaet er midlertidig utilgjengelig.");
+      return;
+    }
 
-    emailjs
-      .send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formData,
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
         {
-          publicKey: EMAILJS_PUBLIC_KEY,
-        }
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-
-          setIsDisabled(false);
-          setIsSent("Send ny epost");
-
-          setIsSuccess(
-            "Epost er nå sendt. Beregn 3-4 arbeidsdager før du får svar."
-          );
-
-          // Only clear the form if sending was successful
-          reset();
+          name: data.name.trim(),
+          subject: data.subject,
+          message: data.message.trim(),
+          email: data.email.trim(),
         },
-        (error) => {
-          console.log(error.text);
-
-          setIsSent("Send epost");
-
-          setIsSuccess(
-            "Vi opplever for tiden nettverksproblemer. Vent noen sekunder før du prøver igjen."
-          );
-
-          setIsDisabled(false);
+        {
+          publicKey: PUBLIC_KEY,
+          blockHeadless: true,
+          limitRate: {
+            id: "contact-form",
+            throttle: 30000,
+          },
         }
       );
+
+      reset();
+      setFeedback(
+        "E-posten er sendt. Beregn 3–4 arbeidsdager før du får svar."
+      );
+    } catch {
+      setFeedback(
+        "Meldingen kunne ikke sendes. Vent litt før du prøver igjen."
+      );
+    }
   }
 
   return (
     <form
       onSubmit={handleSubmit(sendEmail)}
       className="contact-form"
+      aria-busy={isSubmitting}
+      noValidate
     >
       <div className="container">
         <div className="row">
@@ -138,15 +133,22 @@ function ContactForm() {
           </label>
 
           <input
-            type="text"
             id="name"
-            {...register("name", {
-              required: "Kan ikke stå tomt.",
-            })}
+            type="text"
+            autoComplete="name"
             className="input-field"
+            required
+            maxLength={100}
+            aria-invalid={!!errors.name}
+            aria-describedby="name-error"
+            {...register("name", {
+              required: "Oppgi navnet ditt.",
+              maxLength: 100,
+              validate: (v) => !!v.trim() || "Oppgi navnet ditt.",
+            })}
           />
 
-          <small className="form-error">
+          <small id="name-error" className="form-error">
             {errors.name?.message}
           </small>
         </div>
@@ -158,24 +160,27 @@ function ContactForm() {
 
           <select
             id="subject"
-            {...register("subject", {
-              required: "Vennligst velg et emne.",
-            })}
             className="input-field"
+            required
+            aria-invalid={!!errors.subject}
+            aria-describedby="subject-error"
+            {...register("subject", {
+              validate: (v) =>
+                isValidSubject(v) || "Velg et gyldig emne.",
+            })}
           >
-            <option value="firma">Firma</option>
-            <option value="privatpersoner">Privat</option>
-            <option value="wedding">Bryllupsfotografering</option>
-            <option value="Boligfotografering">
-              Boligfotografering
+            <option value="" disabled>
+              Velg et emne
             </option>
-            <option value="KONTAKT">
-              Bestilling av tidsskriftet KONTAKT
-            </option>
-            <option value="other">Annet</option>
+
+            {SUBJECTS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
 
-          <small className="form-error">
+          <small id="subject-error" className="form-error">
             {errors.subject?.message}
           </small>
         </div>
@@ -187,61 +192,90 @@ function ContactForm() {
 
           <textarea
             id="message"
-            placeholder="Skriv litt om hva du lurer på."
             rows={3}
-            {...register("message", {
-              required:
-                "For at vi skal kunne gi deg et utfyllende svar trenger vi litt informasjon fra deg.",
-            })}
             className="input-field"
+            placeholder="Skriv litt om hva du lurer på."
+            required
+            maxLength={5000}
+            aria-invalid={!!errors.message}
+            aria-describedby={
+              isMagazine
+                ? "message-error magazine-hint"
+                : "message-error"
+            }
+            {...register("message", {
+              required: "Skriv en melding.",
+              maxLength: 5000,
+              validate: (v) => !!v.trim() || "Skriv en melding.",
+            })}
           />
 
-          {showMagazineHint && (
-            <small className="form-hint">
+          {isMagazine && (
+            <small id="magazine-hint" className="form-hint">
               Husk å skrive din adresse og telefonnummer for at vi
               skal kunne sende med Helthjem. Du får Vipps-krav fra
               oss når pakken er sendt.
             </small>
           )}
 
-          <small className="form-error">
+          <small id="message-error" className="form-error">
             {errors.message?.message}
           </small>
         </div>
 
         <div className="row">
           <label htmlFor="email" className="label-field">
-            Din epost
+            Din e-post
           </label>
 
           <input
-            type="email"
             id="email"
-            {...register("email", {
-              required:
-                "Vi behøver din e-post for å ta kontakt med deg.",
-            })}
+            type="email"
+            autoComplete="email"
             className="input-field"
+            required
+            maxLength={254}
+            aria-invalid={!!errors.email}
+            aria-describedby="email-error"
+            {...register("email", {
+              required: "Oppgi e-postadressen din.",
+              maxLength: 254,
+              validate: (v) =>
+                EMAIL_PATTERN.test(v.trim()) ||
+                "Oppgi en gyldig e-postadresse.",
+            })}
           />
 
-          <small className="form-error">
+          <small id="email-error" className="form-error">
             {errors.email?.message}
           </small>
+        </div>
+
+        {/* Honeypot */}
+        <div hidden>
+          <label htmlFor="website">La feltet stå tomt</label>
+          <input
+            id="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register("website")}
+          />
         </div>
 
         <div className="row">
           <button
             type="submit"
-            disabled={isDisabled}
+            disabled={isSubmitting}
             className="form-submit-btn"
           >
-            {isSent}
+            {isSubmitting ? "Sender e-post..." : "Send e-post"}
           </button>
         </div>
 
         <div className="row">
-          <p className="form-success-error">
-            {isSuccess}
+          <p className="form-success-error" role="status">
+            {feedback}
           </p>
         </div>
       </div>
