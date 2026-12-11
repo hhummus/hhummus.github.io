@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.ee9cda1f.css",
-    "main.js": "/static/js/main.6dcd004a.js",
+    "main.js": "/static/js/main.05bc3881.js",
     "static/js/787.5dc6ec7a.chunk.js": "/static/js/787.5dc6ec7a.chunk.js",
     "static/media/airbnb-26.jpg": "/static/media/airbnb-26.ebafdedd5d199fcf0e97.jpg",
     "static/media/airbnb-2.jpg": "/static/media/airbnb-2.b040c5fdbeaad4729e18.jpg",
@@ -143,11 +143,11 @@
     "static/media/bergill-optimized.jpg": "/static/media/bergill-optimized.6e7e8e8e03d53da7281d.jpg",
     "index.html": "/index.html",
     "main.ee9cda1f.css.map": "/static/css/main.ee9cda1f.css.map",
-    "main.6dcd004a.js.map": "/static/js/main.6dcd004a.js.map",
+    "main.05bc3881.js.map": "/static/js/main.05bc3881.js.map",
     "787.5dc6ec7a.chunk.js.map": "/static/js/787.5dc6ec7a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ee9cda1f.css",
-    "static/js/main.6dcd004a.js"
+    "static/js/main.05bc3881.js"
   ]
 }
